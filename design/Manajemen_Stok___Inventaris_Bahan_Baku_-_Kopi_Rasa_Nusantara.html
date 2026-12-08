@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Inventaris &amp; Stok Bahan Baku - Kopi Rasa Nusantara</title>
+<!-- Google Fonts: Space Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            espresso: {
+              DEFAULT: '#2b1e16',
+              800: '#3d2b20',
+              900: '#231812',
+            },
+            terracotta: {
+              50: '#fdf6f0',
+              100: '#f9e8dc',
+              500: '#d96328',
+              600: '#c8561d',
+              DEFAULT: '#c8561d',
+            },
+            surface: {
+              light: '#fdf9f3',
+              card: '#ffffff',
+              muted: '#f5efe6',
+              border: '#ebdccb',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-styling">
+    body {
+      background-color: #fdf9f3;
+      color: #2b1e16;
+      font-family: 'Space Grotesk', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Hide scrollbar for category filter bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-[#fdf9f3] text-espresso antialiased min-h-screen flex justify-center pb-24">
+<!-- BEGIN: Mobile App Container -->
+<div class="w-full max-w-md bg-[#fdf9f3] min-h-screen flex flex-col relative shadow-xl overflow-x-hidden border-x border-[#f0e7dc]">
+<!-- BEGIN: Top Bar & Header -->
+<header class="px-5 pt-6 pb-3 sticky top-0 z-30 bg-[#fdf9f3]/95 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<!-- Brand Identity and Icon -->
+<div class="flex items-center gap-3"><button aria-label="Kembali" class="w-8 h-8 rounded-full border border-[#ebdccb] bg-white text-espresso flex items-center justify-center hover:bg-stone-100 transition active:scale-95 shadow-sm flex-shrink-0"><svg class="w-4 h-4 text-espresso" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg></button>
+<div class="w-10 h-10 rounded-full bg-espresso flex items-center justify-center text-amber-100 shadow-sm">
+<!-- Steaming Coffee Cup Icon -->
+<svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-lg font-bold text-espresso leading-tight tracking-tight">Kopi Rasa Nusantara</h1>
+<p class="text-xs text-stone-500 font-medium">6 Bahan Tercatat di Barista Hub</p>
+</div>
+</div>
+<!-- Notification Bell & Barista Avatar -->
+
+</div>
+</header>
+<!-- END: Top Bar & Header -->
+<main class="flex-1 px-4 pt-2 pb-6 space-y-4">
+<!-- BEGIN: Warning / Expiration Alert Banner -->
+<section class="bg-[#fcefe7] border border-[#f3d3be] rounded-2xl p-4 shadow-sm flex items-start gap-3.5" data-purpose="alert-card">
+<div class="flex-shrink-0 w-11 h-11 rounded-2xl bg-terracotta flex items-center justify-center text-white shadow-sm">
+<!-- Exclamation Warning Triangle Icon -->
+<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div class="flex-1">
+<h2 class="text-sm font-bold text-espresso tracking-tight">2 Bahan Perlu Segera Digunakan / Diolah!</h2>
+<p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            Masa simpan tersisa <strong class="text-terracotta">≤ 2 hari</strong>. Periksa persediaan untuk persiapan racikan seduh es kopi &amp; menu rekomendasi barista.
+          </p>
+</div>
+</section>
+<!-- END: Warning / Expiration Alert Banner -->
+<!-- BEGIN: Category Pills / Filter Tabs -->
+<nav class="flex gap-2 overflow-x-auto no-scrollbar py-1 text-xs font-semibold" data-purpose="category-filters">
+<!-- Active Filter: Semua -->
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-espresso text-amber-50 shadow-sm hover:opacity-95 transition">
+          Semua Bahan (6)
+        </button>
+<!-- Filter: Kulkas Bar -->
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-stone-700 border border-[#ebdccb] hover:bg-stone-50 transition active:scale-95">
+          Kulkas Bar (Chiller) (2)
+        </button>
+<!-- Filter: Dry Storage -->
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-stone-700 border border-[#ebdccb] hover:bg-stone-50 transition active:scale-95">
+          Dry Storage / Rak Kopi (3)
+        </button>
+<!-- Filter: Freezer -->
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-stone-700 border border-[#ebdccb] hover:bg-stone-50 transition active:scale-95">
+          Freezer Es (1)
+        </button>
+</nav>
+<!-- END: Category Pills / Filter Tabs -->
+<!-- BEGIN: Stock Items List -->
+<section class="space-y-3" data-purpose="inventory-list"><article class="bg-white rounded-2xl p-4 border border-[#ebdccb] shadow-sm hover:border-[#f3d3be] transition duration-150 flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
+    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full flex-shrink-0">
+      <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span>Kulkas Bar (Chiller)</span>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-bold text-terracotta bg-[#fdf2ea] border border-[#fbd9c4] px-2.5 py-0.5 rounded-full flex-shrink-0">
+      <span>⚠️</span>
+      <span>Sisa 2 Hari</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <h3 class="font-bold text-espresso text-[15px] leading-snug tracking-tight">Fresh Milk Pasteurisasi</h3>
+        <span class="text-[10px] font-bold text-terracotta bg-[#fcefe7] px-2 py-0.5 rounded-full border border-[#fbd9c4] whitespace-nowrap">Perlu Restock</span>
+      </div>
+      <p class="text-xs text-stone-500 truncate">Produk Susu &amp; Dairy Barista</p>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span class="text-xs font-bold bg-[#f5efe6] text-espresso px-3 py-1.5 rounded-xl border border-[#ebdccb] whitespace-nowrap">
+        12 Liter
+      </span>
+      <button aria-label="Edit kuantitas Fresh Milk" class="w-8 h-8 rounded-xl border border-[#ebdccb] bg-white text-stone-600 hover:text-espresso hover:bg-stone-100 flex items-center justify-center transition active:scale-95 shadow-sm">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>
+
+<article class="bg-white rounded-2xl p-4 border border-[#ebdccb] shadow-sm hover:border-[#f3d3be] transition duration-150 flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
+    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full flex-shrink-0">
+      <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span>Dry Storage / Rak Biji</span>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full flex-shrink-0">
+      <span>● Sisa 21 Hari</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <h3 class="font-bold text-espresso text-[15px] leading-snug tracking-tight">House Blend Gayo &amp; Robusta</h3>
+        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">✓ Tersedia</span>
+      </div>
+      <p class="text-xs text-stone-500 truncate">Biji Kopi Sangrai (Whole Bean)</p>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span class="text-xs font-bold bg-[#f5efe6] text-espresso px-3 py-1.5 rounded-xl border border-[#ebdccb] whitespace-nowrap">
+        4.500 g
+      </span>
+      <button aria-label="Edit kuantitas House Blend" class="w-8 h-8 rounded-xl border border-[#ebdccb] bg-white text-stone-600 hover:text-espresso hover:bg-stone-100 flex items-center justify-center transition active:scale-95 shadow-sm">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>
+
+<article class="bg-white rounded-2xl p-4 border border-[#ebdccb] shadow-sm hover:border-[#f3d3be] transition duration-150 flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
+    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full flex-shrink-0">
+      <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span>Kulkas Bar (Chiller)</span>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-bold text-terracotta bg-[#fdf2ea] border border-[#fbd9c4] px-2.5 py-0.5 rounded-full flex-shrink-0">
+      <span>⚠️</span>
+      <span>Sisa 2 Hari</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <h3 class="font-bold text-espresso text-[15px] leading-snug tracking-tight">Sirup Gula Aren Nira Murni</h3>
+        <span class="text-[10px] font-bold text-terracotta bg-[#fcefe7] px-2 py-0.5 rounded-full border border-[#fbd9c4] whitespace-nowrap">Perlu Stok</span>
+      </div>
+      <p class="text-xs text-stone-500 truncate">Sirup &amp; Pemanis Signature Bar</p>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span class="text-xs font-bold bg-[#f5efe6] text-espresso px-3 py-1.5 rounded-xl border border-[#ebdccb] whitespace-nowrap">
+        1.800 ml
+      </span>
+      <button aria-label="Edit kuantitas Gula Aren" class="w-8 h-8 rounded-xl border border-[#ebdccb] bg-white text-stone-600 hover:text-espresso hover:bg-stone-100 flex items-center justify-center transition active:scale-95 shadow-sm">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>
+
+<article class="bg-white rounded-2xl p-4 border border-[#ebdccb] shadow-sm hover:border-[#f3d3be] transition duration-150 flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
+    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full flex-shrink-0">
+      <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span>Dry Storage / Rak Biji</span>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-semibold text-stone-600 bg-stone-100 border border-stone-200 px-2.5 py-0.5 rounded-full flex-shrink-0">
+      <span>Sisa 14 Hari</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <h3 class="font-bold text-espresso text-[15px] leading-snug tracking-tight">Aceh Gayo Anaerobic Natural</h3>
+        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">✓ Tersedia</span>
+      </div>
+      <p class="text-xs text-stone-500 truncate">Manual Brew Specialty Coffee</p>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span class="text-xs font-bold bg-[#f5efe6] text-espresso px-3 py-1.5 rounded-xl border border-[#ebdccb] whitespace-nowrap">
+        850 g
+      </span>
+      <button aria-label="Edit kuantitas Aceh Gayo" class="w-8 h-8 rounded-xl border border-[#ebdccb] bg-white text-stone-600 hover:text-espresso hover:bg-stone-100 flex items-center justify-center transition active:scale-95 shadow-sm">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>
+
+<article class="bg-white rounded-2xl p-4 border border-[#ebdccb] shadow-sm hover:border-[#f3d3be] transition duration-150 flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
+    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full flex-shrink-0">
+      <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span>Dry Storage / Rak Bar</span>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full flex-shrink-0">
+      <span>● Sisa 30 Hari</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <h3 class="font-bold text-espresso text-[15px] leading-snug tracking-tight">Krimer Kental Manis &amp; Evaporasi</h3>
+        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">✓ Tersedia</span>
+      </div>
+      <p class="text-xs text-stone-500 truncate">Campuran Kopi Susu Tradisional</p>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span class="text-xs font-bold bg-[#f5efe6] text-espresso px-3 py-1.5 rounded-xl border border-[#ebdccb] whitespace-nowrap">
+        8 Kaleng
+      </span>
+      <button aria-label="Edit kuantitas Krimer" class="w-8 h-8 rounded-xl border border-[#ebdccb] bg-white text-stone-600 hover:text-espresso hover:bg-stone-100 flex items-center justify-center transition active:scale-95 shadow-sm">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article>
+
+<article class="bg-white rounded-2xl p-4 border border-[#ebdccb] shadow-sm hover:border-[#f3d3be] transition duration-150 flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
+    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-full flex-shrink-0">
+      <svg class="w-3.5 h-3.5 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg>
+      <span>Freezer Es</span>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full flex-shrink-0">
+      <span>Restock Harian</span>
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <h3 class="font-bold text-espresso text-[15px] leading-snug tracking-tight">Es Batu Kristal Tube Higienis</h3>
+        <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 whitespace-nowrap">Perlu Stok Harian</span>
+      </div>
+      <p class="text-xs text-stone-500 truncate">Bahan Dingin &amp; Frappe</p>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <span class="text-xs font-bold bg-[#f5efe6] text-espresso px-3 py-1.5 rounded-xl border border-[#ebdccb] whitespace-nowrap">
+        15 Kg
+      </span>
+      <button aria-label="Edit kuantitas Es Batu" class="w-8 h-8 rounded-xl border border-[#ebdccb] bg-white text-stone-600 hover:text-espresso hover:bg-stone-100 flex items-center justify-center transition active:scale-95 shadow-sm">
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</article></section>
+<!-- END: Stock Items List -->
+</main>
+<!-- BEGIN: Floating Action Button (FAB) -->
+<!-- Floating button located right above bottom nav, inspired by reference UI -->
+<div class="fixed bottom-20 z-40 right-4 max-w-md w-full flex justify-end pointer-events-none px-4">
+<button class="pointer-events-auto bg-terracotta hover:bg-[#b54a17] active:scale-95 text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-lg flex items-center gap-2 transition duration-200" type="button">
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Tambah Bahan</span>
+</button>
+</div>
+<!-- END: Floating Action Button (FAB) -->
+<!-- BEGIN: Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#ffffff] border-t border-[#ebdccb] px-3 py-2 shadow-2xl">
+
+</nav>
+<!-- END: Bottom Navigation Bar -->
+</div>
+<!-- END: Mobile App Container -->
+
+
+
+
+</body></html>

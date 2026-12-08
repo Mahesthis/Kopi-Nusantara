@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Kasir - Input Pesanan | Kopi Rasa Nusantara</title>
+<!-- Tailwind CSS CDN with forms & container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration for Kopi Rasa Nusantara Theme -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#fdf9f3',
+              surface: '#f7f2ea',
+              dark: '#2b1e16',
+              espresso: '#1a110b',
+              terracotta: '#a23e18',
+              terracottaHover: '#873212',
+              border: '#e6e2dc',
+              muted: '#7a6f68'
+            }
+          },
+          fontFamily: {
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Stylesheet -->
+<style data-purpose="scrollbar-styling">
+    /* Sembunyikan scrollbar bawaan agar rapi ala POS native */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="mobile-pos-layout">
+    body {
+      background-color: #2b1e16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      touch-action: manipulation;
+    }
+    .pos-viewport {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #fdf9f3;
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .pos-viewport {
+        max-width: 480px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      }
+    }
+  </style>
+<!-- END: Custom Stylesheet -->
+</head>
+<body class="bg-brand-dark antialiased selection:bg-brand-terracotta selection:text-white">
+<!-- BEGIN: MainPOSContainer -->
+<div class="pos-viewport shadow-2xl relative flex flex-col h-screen overflow-hidden">
+<!-- BEGIN: TopBarAndHeader -->
+<header class="bg-brand-cream border-b border-brand-border sticky top-0 z-30 pt-3 px-3 pb-2 shadow-sm">
+<!-- Status Bar Mini POS -->
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-brand-border/60 text-xs font-semibold text-brand-muted">
+
+<span class="font-heading tracking-wide">Kopi Rasa Nusantara</span>
+<span>17:53 WIB</span>
+</div>
+<!-- Action Nav & Order Mode Switcher -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<!-- Back button to main terminal menu -->
+<button aria-label="Kembali ke Dashboard Kasir" class="w-9 h-9 rounded-xl flex items-center justify-center bg-brand-surface border border-brand-border text-brand-dark hover:bg-brand-border active:scale-95 transition-all" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<div>
+<h1 class="text-base font-heading font-bold text-brand-dark leading-tight">Input Pesanan</h1>
+<p class="text-[11px] text-brand-muted leading-none">Shift Sore • Barista Dian</p>
+</div>
+</div>
+<!-- Table & Order Type Selector Badge -->
+<div class="flex items-center gap-1">
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-brand-surface border border-brand-border text-brand-terracotta text-xs font-bold rounded-lg pl-2.5 pr-7 py-1.5 cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand-terracotta font-heading" data-purpose="order-type-toggle" id="order-type-select">
+<option value="dinein">Meja #04 • Dine In</option>
+<option value="takeaway">Bungkus (Take Away)</option>
+<option value="delivery">Online Delivery</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1.5 text-brand-terracotta">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Search Menu Bar -->
+<div class="mt-2.5 relative" data-purpose="search-box">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-brand-muted">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<input class="w-full bg-brand-surface border border-brand-border rounded-xl pl-9 pr-8 py-2 text-xs font-medium text-brand-dark placeholder-brand-muted focus:bg-white focus:outline-none focus:ring-1.5 focus:ring-brand-terracotta focus:border-brand-terracotta transition-all" id="menu-search-input" placeholder="Cari menu kopi, pancong, atau snack..." type="search">
+<button class="absolute inset-y-0 right-0 flex items-center pr-2.5 text-brand-muted hover:text-brand-dark" title="Scan Barcode Menu" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</button>
+</div><div class="mt-2 pt-2 border-t border-brand-border/60 grid grid-cols-2 gap-2 text-xs">
+  <div class="flex flex-col gap-1">
+    <label class="text-[10px] font-semibold text-brand-muted uppercase tracking-wider">Nama Pemesan</label>
+    <input type="text" value="Budi Santoso" placeholder="Nama Pelanggan" class="bg-brand-surface border border-brand-border rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-dark focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-terracotta">
+  </div>
+  <div class="flex flex-col gap-1">
+    <label class="text-[10px] font-semibold text-brand-muted uppercase tracking-wider">No. Antrean</label>
+    <div class="flex items-center gap-1.5 bg-brand-surface border border-brand-border rounded-lg px-2 py-1">
+      <span class="text-[10px] font-bold text-brand-terracotta font-heading">ANTREAN</span>
+      <input type="text" value="#026" class="bg-transparent border-0 p-0 text-xs font-bold text-brand-dark focus:ring-0 w-full text-right font-heading">
+    </div>
+  </div>
+</div>
+</header>
+<!-- END: TopBarAndHeader -->
+<!-- BEGIN: BodyContentSplitArea -->
+<!-- Tata letak dua kolom: Kiri Kategori Vertikal, Kanan Menu Scrollable (sesuai referensi ShopeeFood/POS) -->
+<main class="flex-1 flex overflow-hidden bg-brand-cream relative">
+<!-- BEGIN: VerticalCategoryNavigation -->
+<aside class="w-24 sm:w-28 bg-[#f3ede3] border-r border-brand-border overflow-y-auto no-scrollbar flex-shrink-0 py-2" data-purpose="category-sidebar">
+<nav class="flex flex-col gap-1 text-[11px] font-semibold"><button class="category-tab active px-2 py-3 text-left border-l-4 border-brand-terracotta bg-brand-cream text-brand-terracotta font-bold transition-colors flex flex-col items-start leading-tight shadow-sm" type="button">
+  <span>Semua</span>
+  <span class="text-[9px] opacity-75 font-normal mt-0.5">Minuman</span>
+</button>
+<button class="category-tab px-2 py-3 text-left border-l-4 border-transparent text-brand-muted hover:text-brand-dark hover:bg-brand-cream/60 transition-colors flex flex-col items-start leading-tight" type="button">
+  <span>Kopi</span>
+  <span class="text-[9px] text-brand-muted font-normal mt-0.5">Nusantara</span>
+</button>
+<button class="category-tab px-2 py-3 text-left border-l-4 border-transparent text-brand-muted hover:text-brand-dark hover:bg-brand-cream/60 transition-colors leading-tight" type="button">
+  Manual Brew
+</button>
+<button class="category-tab px-2 py-3 text-left border-l-4 border-transparent text-brand-muted hover:text-brand-dark hover:bg-brand-cream/60 transition-colors leading-tight" type="button">
+  Non-Coffee
+</button>
+<button class="category-tab px-2 py-3 text-left border-l-4 border-transparent text-brand-muted hover:text-brand-dark hover:bg-brand-cream/60 transition-colors leading-tight" type="button">
+  Signature Tea / Latte
+</button></nav>
+</aside>
+<!-- END: VerticalCategoryNavigation -->
+<!-- BEGIN: MenuListFeed -->
+<section class="flex-1 overflow-y-auto px-3 py-2.5 pb-24 space-y-4 no-scrollbar" data-purpose="menu-feed">
+<!-- Section Header List -->
+<div class="flex items-center justify-between pb-1 border-b border-brand-border"><h2 class="text-xs font-heading font-bold uppercase tracking-wider text-brand-muted flex items-center gap-1.5">
+  <span class="w-1.5 h-3 bg-brand-terracotta rounded-full"></span>
+  Katalog Minuman (7)
+</h2>
+<span class="text-[10px] text-brand-muted font-medium bg-brand-surface px-1.5 py-0.5 rounded border border-brand-border">Tersedia Semua</span></div>
+<!-- Menu Item Cards Container -->
+<div class="space-y-3" id="menu-items-container"><!-- Item 1: Es Kopi Susu Nusantara (Default Qty: 2 agar sinkron dengan awal cart 3 item) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="kopi-susu" data-name="Es Kopi Susu Nusantara" data-price="18000" data-qty="2">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Es Kopi Susu Nusantara" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmjvQRqXYQdz8bOjO9teV9_ehigcmX-jRYdMFmsOiXTo84coFBANhC119V9rt09l3oEE3vUdoAJe-l4G-87aJh-1U1gLOd7xOQ8Lpg228b3Cy0Zd7OWAf9FUpa-a7RZO7BW2Rd4GAntjlPsh_XR4oe1MgTAg9dkKrCy3kXdX9c0ysNoakKdxD-J89pMQrZfvhkKIY3c7rucOiiGM45jACya6HdJQx11udfFgcdYio">
+      <span class="absolute top-1 left-1 bg-brand-terracotta text-[8px] text-white font-bold px-1.5 py-0.2 rounded shadow-sm">Favorit</span>
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Es Kopi Susu Nusantara</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Espresso, gula aren murni, susu segar dingin.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp18.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-dark">Rp36.000</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-dark flex items-center justify-center font-bold text-base hover:bg-brand-border active:scale-90 transition-all" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-dark">2</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article>
+
+<!-- Item 2: Americano Dingin (Default Qty: 0) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="americano" data-name="Americano Dingin" data-price="16000" data-qty="0">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Americano Dingin" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu2AAzd3IicNieH0wQ51P_Z8AztH5x7W_N1eU6fGu5knVc2DslJLzqX8Q-waOD1WvcX0XUvBSEBPDmkJfOzeQXBS-D_4qZ5D5ZbSvXs8vn3w8JDESPFyEEvyONm9l0mW8Dw_Fl4bWZ9YVHCQdq_cAT-S-bAr4pwNdV5DyRWQWeiM_RLlMSOSpPuHtsFTlBFkz1XsOKwdBlFVrDRCRtkRv36Kfnj8qa4GHNHBfcyzM">
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Americano Dingin</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Double espresso shot arabika dengan es batu segar.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp16.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-muted">Rp0</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-muted opacity-50 cursor-not-allowed flex items-center justify-center font-bold text-base transition-all" disabled="" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-muted">0</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article>
+
+<!-- Item 3: Es Cokelat Klasik (Default Qty: 1 agar total = 3 item, Rp56.000) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="cokelat-klasik" data-name="Es Cokelat Klasik" data-price="20000" data-qty="1">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Es Cokelat Klasik" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXKRpENhzIOaai3hvVxvv4GC4-vK_jiL4ZV08ZZiEZnxFTMuaGHEBosdGBnrCw5E_QDRLJhU741zRhqhiaUAClFcaVsAirmpzLs3eblfNlbPyiymeh6PAlKBdyB22-SM3-zaxU4LAZFZP58wJ3sNknZFwEuwKjpbCGdP_yyIvYbT9FHY12r_Bl2mmxgrqlSeWAXDZRC4wO1a_D6XrCpAhcVoyr8Y-ga2yu8FWEsWY">
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Es Cokelat Klasik</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Kakao lokal Jawa pekat dengan sentuhan krim manis lembut.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp20.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-dark">Rp20.000</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-dark flex items-center justify-center font-bold text-base hover:bg-brand-border active:scale-90 transition-all" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-dark">1</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article>
+
+<!-- Item 4: Kopi Latte Panas (Default Qty: 0) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="kopi-latte" data-name="Kopi Latte Panas" data-price="22000" data-qty="0">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Kopi Latte Panas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByTi7DbM_9OBlLb_vsIoEP9fgg0wbIfdCGIpC4XhRZhh_lbudkxQXt_rc6plz3dLlqCrEwBtXanrCLmoZpJhYvQsrXWqC2u-TJEM1orTlGg6-R_nA_6Go_SAbiSlADoOzU3sSHUBYeCDT3uA6uppoqPF8J1g90oegGhY7agZI1KV28k1W-qQo3pwKDQzMrzkFtHPo2sb96gr4gYx7bEOHDHOgmiAw5rbfuCYu--yA">
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Kopi Latte Panas</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Double espresso, steamed fresh milk halus berbusa.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp22.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-muted">Rp0</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-muted opacity-50 cursor-not-allowed flex items-center justify-center font-bold text-base transition-all" disabled="" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-muted">0</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article>
+
+<!-- Item 5: Es Matcha Latte (Default Qty: 0) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="matcha-latte" data-name="Es Matcha Latte" data-price="20000" data-qty="0">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Es Matcha Latte" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIvUzQcWXn3x6nhod8SG71tHs5vxclNCMjOe1zmFKV2-ZhXbBXcnO4-lejPEbD7t9WtAGroxh2TDd73W9KBTkr2w1PU9i1DWaepprUQSzi_klf2k0tD-p640I2xWZzybkPAjnOk2Ipy3VMgB4t0CI_YEk2d3EckCJv2sd2QHqXssK9Lmet4AdEqb5THMZBPH4LgAdodfkABpYqxBh0VUQFVdOWOOFrazKqM-ViV_U">
+      <span class="absolute top-1 left-1 bg-emerald-400 text-[8px] text-brand-dark font-bold px-1.5 py-0.2 rounded">Non-Kopi</span>
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Es Matcha Latte</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Bubuk matcha premium Uji Jepang dipadu susu gurih.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp20.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-muted">Rp0</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-muted opacity-50 cursor-not-allowed flex items-center justify-center font-bold text-base transition-all" disabled="" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-muted">0</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article>
+
+<!-- Item 6: Avocado Choco (Default Qty: 0) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="avocado-choco" data-name="Avocado Choco" data-price="19000" data-qty="0">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Avocado Choco" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLhHkLLw0rouvugi2qUq19RlucS2bWF0wpF4WcY334S4Vu24VRbvuHlvVDQNM43bcVxoRiPflEFuIW6GBoXBCn6GqSvdWiyax8zPLiWJlJL49zSgCR34XBjGqsdN8B3NVE90NgNa6u3eHwcbzgLALW-qs_WL23s5kcwqub4ZbkmYVnX_cj2Pm4ZYRJoZGZ2EvlqHvGOvvzac2KKstfUTc4YT8yeWmYjmLYxboSDog">
+      <span class="absolute top-1 left-1 bg-amber-600 text-[8px] text-white font-bold px-1 py-0.2 rounded">Spesial</span>
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Avocado Choco</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Perpaduan alpukat creamy kental dengan lelehan cokelat.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp19.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-muted">Rp0</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-muted opacity-50 cursor-not-allowed flex items-center justify-center font-bold text-base transition-all" disabled="" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-muted">0</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article>
+
+<!-- Item 7: Manual Brew V60 Gayo (Default Qty: 0) -->
+<article class="menu-card bg-white rounded-xl p-2.5 border border-brand-border/80 shadow-sm flex flex-col gap-2 hover:border-brand-terracotta/40 transition-all" data-id="v60-gayo" data-name="Manual Brew V60 Gayo" data-price="25000" data-qty="0">
+  <div class="flex gap-2.5 items-center justify-between">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-brand-surface border border-brand-border">
+      <img alt="Manual Brew V60 Gayo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIvUzQcWXn3x6nhod8SG71tHs5vxclNCMjOe1zmFKV2-ZhXbBXcnO4-lejPEbD7t9WtAGroxh2TDd73W9KBTkr2w1PU9i1DWaepprUQSzi_klf2k0tD-p640I2xWZzybkPAjnOk2Ipy3VMgB4t0CI_YEk2d3EckCJv2sd2QHqXssK9Lmet4AdEqb5THMZBPH4LgAdodfkABpYqxBh0VUQFVdOWOOFrazKqM-ViV_U">
+      <span class="absolute top-1 left-1 bg-brand-dark text-[8px] text-white font-bold px-1.5 py-0.2 rounded">Filter</span>
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <h3 class="text-xs font-heading font-bold text-brand-dark leading-tight truncate">Manual Brew V60 Gayo</h3>
+      <p class="text-[10px] text-brand-muted line-clamp-2 mt-0.5 leading-snug">Biji kopi Arabika single origin Aceh Gayo diseduh manual v60.</p>
+      <div class="flex items-center gap-1.5 mt-1">
+        <span class="text-xs font-heading font-bold text-brand-terracotta">Rp25.000</span>
+        <span class="text-[9px] text-brand-muted">/ cup</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-between pt-1.5 border-t border-brand-border/60 bg-brand-cream/40 -mx-2.5 -mb-2.5 px-2.5 py-1.5 rounded-b-xl">
+    <div class="flex flex-col">
+      <span class="text-[9px] text-brand-muted uppercase tracking-wider font-semibold">Subtotal</span>
+      <span class="item-subtotal text-xs font-heading font-bold text-brand-muted">Rp0</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-brand-border rounded-lg p-0.5 shadow-sm">
+      <button type="button" onclick="changeMenuQty(this, -1)" class="btn-minus w-7 h-7 rounded bg-brand-surface text-brand-muted opacity-50 cursor-not-allowed flex items-center justify-center font-bold text-base transition-all" disabled="" aria-label="Kurang">−</button>
+      <span class="item-qty-display w-6 text-center font-heading font-bold text-xs text-brand-muted">0</span>
+      <button type="button" onclick="changeMenuQty(this, 1)" class="btn-plus w-7 h-7 rounded bg-brand-terracotta text-white flex items-center justify-center font-bold text-base hover:bg-brand-terracottaHover active:scale-90 transition-all shadow-sm shadow-brand-terracotta/20" aria-label="Tambah">+</button>
+    </div>
+  </div>
+</article></div>
+</section>
+<!-- END: MenuListFeed -->
+</main>
+<!-- END: BodyContentSplitArea -->
+<!-- BEGIN: FloatingBottomOrderBar -->
+<!-- Bar Ringkasan Pesanan POS Kasir (Sticky Bottom) -->
+<script>
+  function changeMenuQty(btn, delta) {
+    const card = btn.closest('.menu-card');
+    if (!card) return;
+    const price = parseInt(card.getAttribute('data-price')) || 0;
+    let currentQty = parseInt(card.getAttribute('data-qty')) || 0;
+    let newQty = currentQty + delta;
+    if (newQty < 0) newQty = 0;
+    card.setAttribute('data-qty', newQty);
+
+    const qtyDisplay = card.querySelector('.item-qty-display');
+    const subtotalDisplay = card.querySelector('.item-subtotal');
+    const minusBtn = card.querySelector('.btn-minus');
+
+    if (qtyDisplay) {
+      qtyDisplay.innerText = newQty;
+      if (newQty > 0) {
+        qtyDisplay.classList.remove('text-brand-muted');
+        qtyDisplay.classList.add('text-brand-dark');
+      } else {
+        qtyDisplay.classList.remove('text-brand-dark');
+        qtyDisplay.classList.add('text-brand-muted');
+      }
+    }
+
+    const subtotal = newQty * price;
+    if (subtotalDisplay) {
+      subtotalDisplay.innerText = 'Rp' + subtotal.toLocaleString('id-ID');
+      if (newQty > 0) {
+        subtotalDisplay.classList.remove('text-brand-muted');
+        subtotalDisplay.classList.add('text-brand-dark');
+      } else {
+        subtotalDisplay.classList.remove('text-brand-dark');
+        subtotalDisplay.classList.add('text-brand-muted');
+      }
+    }
+
+    if (minusBtn) {
+      if (newQty <= 0) {
+        minusBtn.disabled = true;
+        minusBtn.classList.add('opacity-50', 'cursor-not-allowed', 'text-brand-muted');
+        minusBtn.classList.remove('text-brand-dark', 'hover:bg-brand-border', 'active:scale-90');
+      } else {
+        minusBtn.disabled = false;
+        minusBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'text-brand-muted');
+        minusBtn.classList.add('text-brand-dark', 'hover:bg-brand-border', 'active:scale-90');
+      }
+    }
+
+    // Kalkulasi ulang total cart kasir
+    let allItems = 0;
+    let grandTotal = 0;
+    document.querySelectorAll('.menu-card').forEach(c => {
+      const q = parseInt(c.getAttribute('data-qty')) || 0;
+      const p = parseInt(c.getAttribute('data-price')) || 0;
+      allItems += q;
+      grandTotal += (q * p);
+    });
+
+    const badge = document.getElementById('cart-count-badge');
+    const countText = document.getElementById('cart-item-count');
+    const totalText = document.getElementById('cart-total-price');
+
+    if (badge) badge.innerText = allItems;
+    if (countText) countText.innerText = `${allItems} Item`;
+    if (totalText) totalText.innerText = 'Rp' + grandTotal.toLocaleString('id-ID');
+
+    const itemName = card.getAttribute('data-name');
+    if (delta > 0 && typeof showToast === 'function') {
+      showToast(`+1 ${itemName} (${newQty}x)`);
+    }
+  }
+</script><footer class="absolute bottom-0 inset-x-0 bg-brand-espresso text-brand-cream border-t border-brand-dark/40 shadow-2xl z-40 p-3 pb-4" data-purpose="pos-bottom-bar">
+<div class="flex items-center justify-between gap-3">
+<!-- Cart Overview / Order Summary -->
+<div class="flex items-center gap-3">
+<!-- Floating Cart Button with Counter Badge -->
+<div class="relative">
+<div class="w-11 h-11 rounded-xl bg-brand-dark border border-brand-terracotta/40 flex items-center justify-center text-brand-cream shadow-inner">
+<svg class="w-6 h-6 text-amber-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="absolute -top-1.5 -right-1.5 bg-brand-terracotta text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-espresso shadow" id="cart-count-badge">4</span>
+</div>
+<!-- Total Nominal Text -->
+<div>
+<div class="text-[11px] text-zinc-300 font-medium leading-none flex items-center gap-1.5">
+<span>Total Pesanan</span>
+<span class="inline-block w-1 h-1 bg-zinc-400 rounded-full"></span>
+<span class="text-amber-300 font-semibold" id="cart-item-count">4 Item</span>
+</div>
+<div class="text-base font-heading font-bold text-white tracking-wide mt-1" id="cart-total-price">Rp74.000</div>
+</div>
+</div>
+<!-- Checkout / Process Action Button -->
+<button class="flex-1 max-w-[190px] bg-brand-terracotta hover:bg-brand-terracottaHover text-white py-2.5 px-3.5 rounded-xl font-heading font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-brand-terracotta/30 active:scale-95 transition-all text-center" id="btn-checkout" onclick="handleCheckout()" type="button">
+<span>Bayar &amp; Cetak</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+</div>
+</footer>
+<!-- END: FloatingBottomOrderBar -->
+<!-- BEGIN: QuickCartNotificationToast -->
+<div class="absolute top-24 left-1/2 transform -translate-x-1/2 bg-brand-dark/95 backdrop-blur text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xl border border-brand-terracotta/40 z-50 transition-opacity flex items-center gap-2 hidden" id="pos-toast">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span id="toast-message">+1 Es Kopi Susu Nusantara ditambahkan</span>
+</div>
+<!-- END: QuickCartNotificationToast -->
+</div>
+<!-- END: MainPOSContainer -->
+<!-- BEGIN: InteractiveScript -->
+<script data-purpose="pos-cart-and-interaction">
+    // State manajemen keranjang sederhana untuk mockup POS
+    let totalItems = 3;
+    let totalPrice = 56000;
+
+    function formatRupiah(number) {
+      return 'Rp' + number.toLocaleString('id-ID');
+    }
+
+    // Fungsi Tambah Menu ke Keranjang Kasir
+    function addToCart(itemName, price) {
+      totalItems += 1;
+      totalPrice += price;
+
+      // Update badge dan total bar
+      document.getElementById('cart-count-badge').innerText = totalItems;
+      document.getElementById('cart-item-count').innerText = `${totalItems} Item`;
+      document.getElementById('cart-total-price').innerText = formatRupiah(totalPrice);
+
+      // Tampilkan notifikasi toast ringkas
+      showToast(`+1 ${itemName} ditambahkan`);
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('pos-toast');
+      const msg = document.getElementById('toast-message');
+      msg.innerText = text;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 1500);
+    }
+
+    // Filter Kategori Sidebar
+    function filterCategory(categoryKey, element) {
+      // Toggle class aktif pada tab kategori
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.remove('border-brand-terracotta', 'bg-brand-cream', 'text-brand-terracotta', 'font-bold');
+        tab.classList.add('border-transparent', 'text-brand-muted');
+      });
+
+      element.classList.remove('border-transparent', 'text-brand-muted');
+      element.classList.add('border-brand-terracotta', 'bg-brand-cream', 'text-brand-terracotta', 'font-bold');
+
+      // Filter item menu jika kategori spesifik
+      const cards = document.querySelectorAll('.menu-card');
+      cards.forEach(card => {
+        const itemCat = card.getAttribute('data-category');
+        if (categoryKey === 'kopi' || categoryKey === 'promo') {
+          card.style.display = 'flex';
+        } else if (itemCat === categoryKey) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Filter Pencarian Menu
+    const searchInput = document.getElementById('menu-search-input');
+    searchInput.addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.menu-card');
+      
+      cards.forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        const desc = card.querySelector('p').innerText.toLowerCase();
+        if (title.includes(query) || desc.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // Handle tombol checkout
+    function handleCheckout() {
+      const mode = document.getElementById('order-type-select').value;
+      alert(`Melanjutkan ${totalItems} pesanan (${formatRupiah(totalPrice)}) ke Kasir Pembayaran untuk tipe [${mode.toUpperCase()}].`);
+    }
+  </script>
+<!-- END: InteractiveScript -->
+
+
+</body></html>

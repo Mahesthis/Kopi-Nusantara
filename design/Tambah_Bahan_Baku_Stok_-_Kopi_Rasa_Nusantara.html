@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Tambah Bahan Baku Stok - Kopi Rasa Nusantara</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration for Coffee Theme -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              ivory: '#fcf8f2',
+              surface: '#ffffff',
+              espresso: '#231812',
+              terracotta: '#b45309',
+              amber: '#d97706',
+              border: '#eedfd2',
+              muted: '#776558',
+              tagBg: '#f7efe6',
+              accentLight: '#fdf2e9',
+              greenSoft: '#2e6b4d'
+            }
+          },
+          fontFamily: {
+            title: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(43, 30, 22, 0.05)',
+            glow: '0 8px 24px -4px rgba(180, 83, 9, 0.25)'
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Coffee Theme Styles -->
+<style data-purpose="custom-scroll-and-focus">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fcf8f2;
+      color: #231812;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-space {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Hide native horizontal scrollbar on pill lists */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Coffee Theme Styles -->
+</head>
+<body class="min-h-screen bg-brand-ivory flex justify-center selection:bg-brand-terracotta selection:text-white">
+<!-- BEGIN: Mobile App Container -->
+<main class="w-full max-w-md bg-brand-ivory min-h-screen flex flex-col pb-10 border-x border-[#f0e4d8] shadow-sm relative" data-purpose="app-container">
+<!-- BEGIN: Top Navigation Bar -->
+<header class="sticky top-0 z-30 bg-brand-ivory/95 backdrop-blur-md px-4 py-3.5 border-b border-brand-border/70 flex items-center justify-between" data-purpose="top-navbar">
+<div class="flex items-center space-x-3">
+<!-- Back Button -->
+<button aria-label="Kembali" class="w-10 h-10 rounded-full flex items-center justify-center text-brand-espresso hover:bg-brand-border/40 transition-colors active:scale-95" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<!-- Header Title -->
+<div>
+<h1 class="text-lg font-bold font-space text-brand-espresso tracking-tight">Tambah Bahan Baku</h1>
+<p class="text-[11px] font-medium text-brand-muted">Kopi Rasa Nusantara • Barista Desk</p>
+</div>
+</div>
+<!-- Quick Info / Status indicator -->
+
+</header>
+<!-- END: Top Navigation Bar -->
+<!-- BEGIN: Content Form -->
+<div class="p-4 space-y-4 flex-1">
+<!-- BEGIN: Informative Banner Card -->
+
+<!-- END: Informative Banner Card -->
+<!-- BEGIN: Section Nama Bahan Baku -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-soft space-y-3" data-purpose="field-nama-bahan">
+<div class="flex items-center justify-between">
+<label class="text-sm font-bold text-brand-espresso" for="namaBahanInput">
+            Nama Bahan Baku <span class="text-brand-terracotta">*</span>
+</label>
+<span class="text-[11px] font-semibold text-brand-terracotta">Wajib diisi</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brand-terracotta">
+<!-- Cup / Fork Accent Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="w-full pl-11 pr-4 py-3 bg-brand-tagBg/60 border border-brand-border rounded-xl text-sm font-medium text-brand-espresso placeholder-brand-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-terracotta/30 focus:border-brand-terracotta transition-all" id="namaBahanInput" placeholder="Contoh: Biji Kopi Gayo, Fresh Milk, Sirup Aren" type="text">
+</div>
+<!-- Saran Cepat / Quick Suggestions -->
+<div class="space-y-1.5 pt-1">
+<span class="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block">Saran Cepat:</span>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="suggestionContainer">
+<button class="suggestion-chip inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg text-brand-espresso border border-brand-border/80 hover:border-brand-terracotta active:scale-95 transition-all whitespace-nowrap" type="button">
+              + Biji Kopi Gayo
+            </button>
+<button class="suggestion-chip inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg text-brand-espresso border border-brand-border/80 hover:border-brand-terracotta active:scale-95 transition-all whitespace-nowrap" type="button">
+              + Fresh Milk Greenfields
+            </button>
+<button class="suggestion-chip inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg text-brand-espresso border border-brand-border/80 hover:border-brand-terracotta active:scale-95 transition-all whitespace-nowrap" type="button">
+              + Sirup Gula Aren
+            </button>
+<button class="suggestion-chip inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg text-brand-espresso border border-brand-border/80 hover:border-brand-terracotta active:scale-95 transition-all whitespace-nowrap" type="button">
+              + Bubuk Matcha Uji
+            </button>
+</div>
+</div>
+</section>
+<!-- END: Section Nama Bahan Baku -->
+<!-- BEGIN: Section Jumlah & Satuan -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-soft space-y-3" data-purpose="field-jumlah-satuan">
+<label class="text-sm font-bold text-brand-espresso block">
+          Jumlah &amp; Satuan <span class="text-brand-terracotta">*</span>
+</label>
+<div class="flex items-center gap-3">
+<!-- Stepper Counter Box -->
+<div class="flex items-center bg-brand-tagBg border border-brand-border rounded-xl p-1 shadow-inner flex-shrink-0">
+<button aria-label="Kurangi jumlah" class="w-9 h-9 rounded-lg bg-white border border-brand-border/80 text-brand-espresso font-bold flex items-center justify-center hover:bg-brand-border/20 active:scale-95 transition-all shadow-sm" id="btnQtyMinus" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<input class="w-16 text-center font-bold font-space text-base text-brand-espresso bg-transparent border-0 focus:ring-0 p-0" id="inputQty" min="1" type="number" value="500">
+<button aria-label="Tambah jumlah" class="w-9 h-9 rounded-lg bg-brand-terracotta text-white font-bold flex items-center justify-center hover:bg-brand-amber active:scale-95 transition-all shadow-sm" id="btnQtyPlus" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+<!-- Unit Selector Carousel / Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 py-1" id="unitPillsContainer">
+<button class="unit-pill px-3 py-2 rounded-xl text-xs font-semibold bg-brand-terracotta text-white shadow-sm border border-brand-terracotta transition-all whitespace-nowrap" data-unit="gram" type="button">
+              gram
+            </button>
+<button class="unit-pill px-3 py-2 rounded-xl text-xs font-semibold bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all whitespace-nowrap" data-unit="kg" type="button">
+              kg
+            </button>
+<button class="unit-pill px-3 py-2 rounded-xl text-xs font-semibold bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all whitespace-nowrap" data-unit="liter" type="button">
+              liter
+            </button>
+<button class="unit-pill px-3 py-2 rounded-xl text-xs font-semibold bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all whitespace-nowrap" data-unit="ml" type="button">
+              ml
+            </button>
+<button class="unit-pill px-3 py-2 rounded-xl text-xs font-semibold bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all whitespace-nowrap" data-unit="pack" type="button">
+              pack
+            </button>
+</div>
+</div>
+</section>
+<!-- END: Section Jumlah & Satuan -->
+<!-- BEGIN: Section Lokasi Simpan -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-soft space-y-3" data-purpose="field-lokasi-simpan">
+<div class="flex items-center justify-between">
+<label class="text-sm font-bold text-brand-espresso">
+            Lokasi Simpan <span class="text-brand-terracotta">*</span>
+</label>
+<button class="text-xs font-bold text-brand-terracotta hover:underline inline-flex items-center gap-1" type="button">
+<span>+ Tambah Lokasi</span>
+</button>
+</div>
+<!-- Horizontal scrollable storage options -->
+<div class="grid grid-cols-2 gap-3" id="storageLocationContainer">
+<!-- Option 1: Kulkas Bar -->
+<div class="storage-card cursor-pointer p-3.5 rounded-2xl border-2 border-brand-terracotta bg-[#fdf4eb] flex flex-col justify-between transition-all shadow-sm" data-location="kulkas">
+<div class="w-8 h-8 rounded-xl bg-brand-terracotta/10 text-brand-terracotta flex items-center justify-center mb-2">
+<!-- Refrigerator Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM5 10h14M9 6v2m0 5v3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="font-bold text-xs text-brand-espresso">Kulkas Utama (Bar)</div>
+<div class="text-[10px] text-brand-terracotta font-medium mt-0.5">Chiller 2°C - 4°C</div>
+</div>
+</div>
+<!-- Option 2: Dry Storage -->
+<div class="storage-card cursor-pointer p-3.5 rounded-2xl border-2 border-brand-border bg-brand-tagBg/50 flex flex-col justify-between transition-all hover:border-brand-border/80" data-location="dry-storage">
+<div class="w-8 h-8 rounded-xl bg-brand-surface text-brand-muted flex items-center justify-center mb-2">
+<!-- Shelves / Box Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="font-bold text-xs text-brand-espresso">Dry Storage</div>
+<div class="text-[10px] text-brand-muted font-medium mt-0.5">Rak Biji &amp; Suhu Ruang</div>
+</div>
+</div>
+<!-- Option 3: Freezer Bar -->
+<div class="storage-card cursor-pointer p-3.5 rounded-2xl border-2 border-brand-border bg-brand-tagBg/50 flex flex-col justify-between transition-all hover:border-brand-border/80" data-location="freezer">
+<div class="w-8 h-8 rounded-xl bg-brand-surface text-brand-muted flex items-center justify-center mb-2">
+<!-- Snowflake Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 3v18m9-9H3m14.5 5.5l-11-11m11 0l-11 11" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="font-bold text-xs text-brand-espresso">Freezer Bar</div>
+<div class="text-[10px] text-brand-muted font-medium mt-0.5">Beku -18°C</div>
+</div>
+</div>
+<!-- Option 4: Rak Display -->
+<div class="storage-card cursor-pointer p-3.5 rounded-2xl border-2 border-brand-border bg-brand-tagBg/50 flex flex-col justify-between transition-all hover:border-brand-border/80" data-location="rak-display">
+<div class="w-8 h-8 rounded-xl bg-brand-surface text-brand-muted flex items-center justify-center mb-2">
+<!-- Store Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 3h18v4H3V3zm2 4v13a1 1 0 001 1h12a1 1 0 001-1V7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="font-bold text-xs text-brand-espresso">Meja Racik / Bar</div>
+<div class="text-[10px] text-brand-muted font-medium mt-0.5">Siap Saji Harian</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section Lokasi Simpan -->
+<!-- BEGIN: Section Perkiraan Daya Tahan Simpan -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-soft space-y-3.5" data-purpose="field-daya-tahan">
+<div class="flex items-center justify-between">
+<label class="text-sm font-bold text-brand-espresso">
+            Perkiraan Daya Tahan Simpan
+          </label>
+<!-- Dynamic Badge -->
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-[#fae8d8] text-brand-terracotta border border-brand-terracotta/30" id="badgeDurasi">
+            14 Hari
+          </span>
+</div>
+<!-- Input and Unit Switcher -->
+<div class="flex items-center gap-2.5">
+<div class="flex-1">
+<label class="text-[11px] font-semibold text-brand-muted block mb-1" for="inputDurasiVal">Nilai Waktu</label>
+<input class="w-full px-3.5 py-2.5 bg-brand-tagBg/60 border border-brand-border rounded-xl text-sm font-bold font-space text-brand-espresso focus:ring-2 focus:ring-brand-terracotta/30 focus:border-brand-terracotta outline-none" id="inputDurasiVal" type="number" value="14">
+</div>
+<!-- Unit Toggle (Hari / Jam) -->
+<div class="flex-shrink-0 pt-4">
+<div class="flex p-1 bg-brand-tagBg border border-brand-border rounded-xl" id="timeUnitToggle">
+<button class="time-unit-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-terracotta text-white shadow-sm transition-all" data-time-unit="Hari" type="button">
+                Hari
+              </button>
+<button class="time-unit-btn px-4 py-1.5 rounded-lg text-xs font-medium text-brand-muted hover:text-brand-espresso transition-all" data-time-unit="Jam" type="button">
+                Jam
+              </button>
+</div>
+</div>
+</div>
+<!-- Quick Duration Pills -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5" id="quickDurationsContainer">
+<button class="duration-pill px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg border border-brand-border text-brand-espresso hover:border-brand-terracotta transition-all whitespace-nowrap" data-days="2" type="button">
+            2 Hari
+          </button>
+<button class="duration-pill px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg border border-brand-border text-brand-espresso hover:border-brand-terracotta transition-all whitespace-nowrap" data-days="7" type="button">
+            7 Hari (1 Mgg)
+          </button>
+<button class="duration-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-terracotta text-white border border-brand-terracotta shadow-sm transition-all whitespace-nowrap" data-days="14" type="button">
+            14 Hari
+          </button>
+<button class="duration-pill px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg border border-brand-border text-brand-espresso hover:border-brand-terracotta transition-all whitespace-nowrap" data-days="30" type="button">
+            30 Hari (1 Bln)
+          </button>
+<button class="duration-pill px-3 py-1.5 rounded-full text-xs font-medium bg-brand-tagBg border border-brand-border text-brand-espresso hover:border-brand-terracotta transition-all whitespace-nowrap" data-hours="24" type="button">
+            24 Jam
+          </button>
+</div>
+</section>
+<!-- END: Section Perkiraan Daya Tahan Simpan -->
+<!-- BEGIN: Section Kategori Bahan -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-soft space-y-3" data-purpose="field-kategori-bahan">
+<label class="text-sm font-bold text-brand-espresso block">
+          Kategori Bahan Baku
+        </label>
+<div class="flex flex-wrap gap-2" id="kategoriContainer">
+<button class="category-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-terracotta text-white shadow-sm border border-brand-terracotta transition-all" type="button">
+            Biji Kopi
+          </button>
+<button class="category-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all" type="button">
+            Susu &amp; Dairy
+          </button>
+<button class="category-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all" type="button">
+            Sirup &amp; Pemanis
+          </button>
+<button class="category-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all" type="button">
+            Bubuk &amp; Teh
+          </button>
+<button class="category-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-tagBg text-brand-espresso hover:bg-brand-border/40 border border-brand-border transition-all" type="button">
+            Topping &amp; Es
+          </button>
+</div>
+</section>
+<!-- END: Section Kategori Bahan -->
+<!-- BEGIN: Section Catatan Tambahan -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-soft space-y-2" data-purpose="field-catatan">
+<label class="text-sm font-bold text-brand-espresso block" for="catatanInput">
+          Catatan Tambahan <span class="text-xs font-normal text-brand-muted">(Opsional)</span>
+</label>
+<textarea class="w-full p-3.5 bg-brand-tagBg/60 border border-brand-border rounded-xl text-xs leading-relaxed text-brand-espresso placeholder-brand-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-terracotta/30 focus:border-brand-terracotta transition-all resize-none" id="catatanInput" placeholder="Contoh: Biji sangrai medium roast, batch roastery 12 Mei, simpan tertutup rapat dengan degassing valve." rows="3"></textarea>
+</section>
+<!-- END: Section Catatan Tambahan -->
+</div>
+<!-- END: Content Form -->
+<!-- BEGIN: Sticky Bottom Actions -->
+<footer class="sticky bottom-0 bg-brand-ivory/95 backdrop-blur-md px-4 pt-3 pb-6 border-t border-brand-border flex flex-col items-center gap-2 z-20" data-purpose="bottom-action-buttons">
+<!-- Main Submit CTA -->
+<button class="w-full py-3.5 rounded-full bg-brand-terracotta hover:bg-brand-amber text-white font-bold font-space text-sm tracking-wide shadow-glow flex items-center justify-center space-x-2 active:scale-[0.98] transition-all" id="btnSubmit" type="button">
+<!-- Checkmark SVG -->
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+<span>Simpan ke Stok Barista</span>
+</button>
+<!-- Cancel Action -->
+<button class="w-full py-2 text-center text-xs font-semibold text-brand-muted hover:text-brand-espresso transition-colors" type="button">
+        Batal &amp; Kembali
+      </button>
+</footer>
+<!-- END: Sticky Bottom Actions -->
+</main>
+<!-- END: Mobile App Container -->
+<!-- BEGIN: Interactive Form Handling Script -->
+<script data-purpose="form-interactions">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Quick Suggestions -> Populate Input
+      const namaInput = document.getElementById('namaBahanInput');
+      const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+      suggestionChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          // Extract text removing "+ "
+          const text = chip.textContent.trim().replace(/^\+\s*/, '');
+          namaInput.value = text;
+          namaInput.focus();
+        });
+      });
+
+      // 2. Quantity Stepper Counter
+      const qtyInput = document.getElementById('inputQty');
+      const btnQtyMinus = document.getElementById('btnQtyMinus');
+      const btnQtyPlus = document.getElementById('btnQtyPlus');
+
+      btnQtyMinus.addEventListener('click', () => {
+        let current = parseInt(qtyInput.value, 10) || 0;
+        if (current > 50) {
+          qtyInput.value = current - 50;
+        } else if (current > 1) {
+          qtyInput.value = current - 1;
+        }
+      });
+
+      btnQtyPlus.addEventListener('click', () => {
+        let current = parseInt(qtyInput.value, 10) || 0;
+        qtyInput.value = current >= 100 ? current + 50 : current + 1;
+      });
+
+      // 3. Unit Selector Pills
+      const unitPills = document.querySelectorAll('.unit-pill');
+      unitPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          unitPills.forEach(p => {
+            p.classList.remove('bg-brand-terracotta', 'text-white', 'border-brand-terracotta');
+            p.classList.add('bg-brand-tagBg', 'text-brand-espresso', 'border-brand-border');
+          });
+          pill.classList.remove('bg-brand-tagBg', 'text-brand-espresso', 'border-brand-border');
+          pill.classList.add('bg-brand-terracotta', 'text-white', 'border-brand-terracotta');
+        });
+      });
+
+      // 4. Storage Location Card Selection
+      const storageCards = document.querySelectorAll('.storage-card');
+      storageCards.forEach(card => {
+        card.addEventListener('click', () => {
+          storageCards.forEach(c => {
+            c.classList.remove('border-brand-terracotta', 'bg-[#fdf4eb]');
+            c.classList.add('border-brand-border', 'bg-brand-tagBg/50');
+            const iconWrap = c.querySelector('div:first-child');
+            if (iconWrap) {
+              iconWrap.classList.remove('bg-brand-terracotta/10', 'text-brand-terracotta');
+              iconWrap.classList.add('bg-brand-surface', 'text-brand-muted');
+            }
+          });
+
+          card.classList.remove('border-brand-border', 'bg-brand-tagBg/50');
+          card.classList.add('border-brand-terracotta', 'bg-[#fdf4eb]');
+          const iconWrap = card.querySelector('div:first-child');
+          if (iconWrap) {
+            iconWrap.classList.remove('bg-brand-surface', 'text-brand-muted');
+            iconWrap.classList.add('bg-brand-terracotta/10', 'text-brand-terracotta');
+          }
+        });
+      });
+
+      // 5. Daya Tahan Simpan (Input + Toggle + Badges + Quick Pills)
+      const inputDurasi = document.getElementById('inputDurasiVal');
+      const badgeDurasi = document.getElementById('badgeDurasi');
+      const unitButtons = document.querySelectorAll('.time-unit-btn');
+      let currentUnit = 'Hari';
+
+      function updateBadge() {
+        const val = inputDurasi.value.trim() || '0';
+        badgeDurasi.textContent = `${val} ${currentUnit}`;
+      }
+
+      inputDurasi.addEventListener('input', updateBadge);
+
+      unitButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentUnit = btn.dataset.timeUnit;
+          unitButtons.forEach(b => {
+            b.classList.remove('bg-brand-terracotta', 'text-white', 'font-bold', 'shadow-sm');
+            b.classList.add('text-brand-muted', 'font-medium');
+          });
+          btn.classList.add('bg-brand-terracotta', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.remove('text-brand-muted', 'font-medium');
+          updateBadge();
+        });
+      });
+
+      // Quick duration pill clicks
+      const durationPills = document.querySelectorAll('.duration-pill');
+      durationPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          durationPills.forEach(p => {
+            p.classList.remove('bg-brand-terracotta', 'text-white', 'border-brand-terracotta', 'font-semibold');
+            p.classList.add('bg-brand-tagBg', 'text-brand-espresso', 'border-brand-border', 'font-medium');
+          });
+          pill.classList.remove('bg-brand-tagBg', 'text-brand-espresso', 'border-brand-border', 'font-medium');
+          pill.classList.add('bg-brand-terracotta', 'text-white', 'border-brand-terracotta', 'font-semibold');
+
+          if (pill.dataset.days) {
+            inputDurasi.value = pill.dataset.days;
+            // Switch toggle to Hari
+            currentUnit = 'Hari';
+            unitButtons.forEach(b => {
+              if (b.dataset.timeUnit === 'Hari') {
+                b.classList.add('bg-brand-terracotta', 'text-white', 'font-bold', 'shadow-sm');
+                b.classList.remove('text-brand-muted', 'font-medium');
+              } else {
+                b.classList.remove('bg-brand-terracotta', 'text-white', 'font-bold', 'shadow-sm');
+                b.classList.add('text-brand-muted', 'font-medium');
+              }
+            });
+          } else if (pill.dataset.hours) {
+            inputDurasi.value = pill.dataset.hours;
+            // Switch toggle to Jam
+            currentUnit = 'Jam';
+            unitButtons.forEach(b => {
+              if (b.dataset.timeUnit === 'Jam') {
+                b.classList.add('bg-brand-terracotta', 'text-white', 'font-bold', 'shadow-sm');
+                b.classList.remove('text-brand-muted', 'font-medium');
+              } else {
+                b.classList.remove('bg-brand-terracotta', 'text-white', 'font-bold', 'shadow-sm');
+                b.classList.add('text-brand-muted', 'font-medium');
+              }
+            });
+          }
+          updateBadge();
+        });
+      });
+
+      // 6. Kategori Pills Multi/Single Selector
+      const categoryPills = document.querySelectorAll('.category-pill');
+      categoryPills.forEach(cp => {
+        cp.addEventListener('click', () => {
+          categoryPills.forEach(c => {
+            c.classList.remove('bg-brand-terracotta', 'text-white', 'border-brand-terracotta', 'font-semibold');
+            c.classList.add('bg-brand-tagBg', 'text-brand-espresso', 'border-brand-border', 'font-medium');
+          });
+          cp.classList.remove('bg-brand-tagBg', 'text-brand-espresso', 'border-brand-border', 'font-medium');
+          cp.classList.add('bg-brand-terracotta', 'text-white', 'border-brand-terracotta', 'font-semibold');
+        });
+      });
+
+      // 7. Feedback on Save Button
+      const btnSubmit = document.getElementById('btnSubmit');
+      btnSubmit.addEventListener('click', () => {
+        const bahanName = namaInput.value.trim() || 'Bahan Baku';
+        btnSubmit.innerHTML = `
+          <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span>Menyimpan ke Stok...</span>
+        `;
+        setTimeout(() => {
+          btnSubmit.innerHTML = `
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Tersimpan!</span>
+          `;
+          btnSubmit.classList.replace('bg-brand-terracotta', 'bg-brand-greenSoft');
+          setTimeout(() => {
+            btnSubmit.innerHTML = `
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Simpan ke Stok Barista</span>
+            `;
+            btnSubmit.classList.replace('bg-brand-greenSoft', 'bg-brand-terracotta');
+          }, 2000);
+        }, 700);
+      });
+    });
+  </script>
+<!-- END: Interactive Form Handling Script -->
+
+
+</body></html>
